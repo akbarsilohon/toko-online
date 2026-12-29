@@ -6,7 +6,7 @@
             <img src="{{ get_option('logo_situs', asset('assets/image/logo-2.png')) }}" alt="{{ get_option('nama_situs', 'Toko Online') }}" class="brand_auth">
         </a>
 
-        <form action="" method="post" class="form_auth">
+        <form action="{{ route('register.store') }}" method="post" class="form_auth">
             @csrf
             <div class="form_group">
                 <label for="name">
