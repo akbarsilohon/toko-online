@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>{{ $title ?? 'Autentikasi' }} | {{ get_option('nama_situs', 'Toko Online') }}</title>
-    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="shortcut icon" href="{{ get_option('icon_situs', asset('assets/image/icon-2.png')) }}" type="image/x-icon">
+    <link rel="apple-touch-icon" href="{{ get_option('icon_situs', asset('assets/image/icon-2.png')) }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
