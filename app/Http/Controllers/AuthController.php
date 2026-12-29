@@ -66,4 +66,41 @@ class AuthController extends Controller {
 
         return redirect('/')->with('success', 'Registrasi berhasil, selamat datang!');
     }
+
+    public function formUserLogni(){
+        return view('auth.login', [
+            'title'     =>  'User Login',
+            'class'     =>  'login'
+        ]);
+    }
+
+    public function formLoginProses(Request $request) {
+        $request->validate([
+            'phone'     => 'required|string|regex:/^[0-9]+$/|min:10|max:15',
+            'password'  => 'required|string'
+        ], [
+            'phone.required'    => 'Nomor harus di isi',
+            'phone.regex'       => 'Format nomor harus berupa angka.',
+            'phone.min'         => 'Nomor minimal 10 digit.',
+            'phone.max'         => 'Nomor maksimal 15 digit.',
+            'password.required' => 'Password harus di isi'
+        ]);
+
+        $formattedPhone = format_local_phone($request->input('phone'));
+        $credentials = [
+            'phone'    => $formattedPhone,
+            'password' => $request->input('password')
+        ];
+
+        if (! auth()->attempt($credentials)) {
+            return redirect()->back()
+                ->withErrors([
+                    'phone' => 'Nomor WhatsApp atau password yang kamu masukkan salah.'
+                ])
+                ->withInput($request->only('phone'));
+        }
+
+        $request->session()->regenerate();
+        return redirect()->intended('/');
+    }
 }
