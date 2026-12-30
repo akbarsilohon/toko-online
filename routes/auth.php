@@ -14,3 +14,17 @@ Route::prefix('auth')->middleware('guest')->group(function(){
     Route::get('reset-password/{token}/{phone}', [AuthController::class, 'resetLink'])->name('password.reset');
     Route::post('password-update', [AuthController::class, 'updatePassword'])->name('password.update');
 });
+
+Route::middleware(['auth', 'check.status'])->group(function(){
+    Route::get('verified-account', [AuthController::class, 'formVerifiedAccount'])->name('verified.page');
+});
+
+Route::post('/update-otp', [
+    AuthController::class, 
+    'getResendCode'
+])->middleware('auth')->name('verified.resend');
+
+Route::post('/verified-progres', [
+    AuthController::class,
+    'formProgresVerifiedAccount'
+])->middleware('auth')->name('verified.proses');

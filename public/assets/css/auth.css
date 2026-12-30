@@ -154,6 +154,53 @@ img{
     text-decoration: underline;
 }
 
+.input_grid6 {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    margin: 1.5rem auto;
+}
+.input_grid6 input {
+    width: 100%;
+    height: 50px;
+    font-size: 22px;
+    font-weight: 600;
+    text-align: center;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    color: #1e293b;
+    outline: none;
+    transition: all 0.2s ease-in-out;
+}
+.input_grid6 input:focus {
+    border-color: #047857;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.20);
+}
+.input_grid6 input::-webkit-outer-spin-button,
+.input_grid6 input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+.input_grid6 input[type=number] {
+    -moz-appearance: textfield;
+}
+.resend-wrapper{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 13px;
+    color: #53565b;
+}
+.btn-resend{
+    border: none;
+    padding: 0;
+    background-color: transparent;
+    color: #15803d;
+    cursor: pointer;
+}
+
 /* Responsive */
 @media(max-width: 480px){
     body{

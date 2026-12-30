@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Carbon\Carbon;
 
 class AuthController extends Controller {
     public function formUserDaftar(){
@@ -17,7 +18,6 @@ class AuthController extends Controller {
         ]);
     }
 
-    
     public function storeNewUser(Request $request) {
         $rawPhone = $request->input('phone');
         if (empty($rawPhone)) {
@@ -54,13 +54,16 @@ class AuthController extends Controller {
             $role = 'admin';
         }
 
+        $otpCode = rand(100000, 999999);
         $user = User::create([
             'name'     => $request->name,
             'email'    => $request->email,
             'phone'    => $formattedPhone,
             'password' => $request->password,
             'status'   => 'active',
-            'role'     => $role
+            'role'     => $role,
+            'phone_otp' =>  $otpCode,
+            'phone_otp_expires_at' => Carbon::now()->addMinutes(10),
         ]);
 
         auth()->login($user);
@@ -197,5 +200,80 @@ class AuthController extends Controller {
 
         DB::table('password_reset_tokens')->where('email', $request->phone)->delete();
         return redirect()->route('login')->with('success', 'Password berhasil diubah! Silakan login dengan password baru kamu.');
+    }
+
+    public function formVerifiedAccount(){
+        $otpTable = auth()->user()->otp;
+        return view('auth.verif', [
+            'title'     =>  'Verifikasi akun',
+            'class'     =>  'auth-user verified-page',
+            'otpTable'  =>  $otpTable
+        ]);
+    }
+
+    
+    public function getResendCode(Request $request) {
+        $user = auth()->user();
+        $otpCode = random_int(100000, 999999);
+
+        $sitename = get_option('nama_situs', 'Toko Online');
+        $response = Http::withHeaders([
+            'Authorization' => env('FONTE_KEY')
+        ])->timeout(30)->post('https://api.fonnte.com/send', [
+            'target'  => $user->phone,
+            'message' => "Kode OTP {$sitename}: {$otpCode}.\nBerlaku 10 menit dari sekarang."
+        ]);
+
+        if (!$response->successful() || !$response->json('status')) {
+            return back()->withErrors([
+                'phone' => 'Gagal mengirim kode OTP. Silakan coba lagi.'
+            ]);
+        }
+
+        $user->update([
+            'phone_otp'             => $otpCode,
+            'phone_otp_expires_at'  => Carbon::now()->addMinutes(10),
+        ]);
+
+        return back()->with(
+            'success',
+            'Kode OTP baru berhasil dikirim ke WhatsApp kamu.'
+        );
+    }
+
+
+    public function formProgresVerifiedAccount(Request $request) {
+        $user = auth()->user();
+        $submittedOtp = $request->input('kode_1')
+            . $request->input('kode_2')
+            . $request->input('kode_3')
+            . $request->input('kode_4')
+            . $request->input('kode_5')
+            . $request->input('kode_6');
+        if (!preg_match('/^[0-9]{6}$/', $submittedOtp)) {
+            return back()->withErrors([
+                'otp' => 'Kode OTP harus terdiri dari 6 digit angka.'
+            ]);
+        }
+
+        if ( !$user->phone_otp || $user->phone_otp !== $submittedOtp ||
+            !$user->phone_otp_expires_at ||
+            $user->phone_otp_expires_at->isPast()
+        ) {
+            return back()->withErrors([
+                'otp' => 'Kode OTP salah atau sudah kedaluwarsa. Silakan periksa kembali.'
+            ]);
+        }
+
+        $user->update([
+            'phone_verified_at'      => Carbon::now(),
+            'phone_otp'              => null,
+            'phone_otp_expires_at'   => null,
+        ]);
+
+        return redirect()->route('dashboard')->with(
+            'success',
+            'Nomor WhatsApp kamu berhasil diverifikasi!'
+        );
     }
 }
