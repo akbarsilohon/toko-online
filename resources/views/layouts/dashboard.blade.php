@@ -16,15 +16,17 @@
     @stack('custom-css')
 </head>
 <body class="dashboard">
-    <main id="main" class="main">
+    <main id="main" class="main_admin">
         @include('components.sidebar')
         <div class="main_content">
+            @include('components.alert')
             @include('components.top')
             <div class="block_main">
                 @yield('content')
             </div>
         </div>
     </main>
+    <script src="{{ asset('assets/js/dash.js') }}?ver={{ fileatime(public_path('assets/js/dash.js')) }}"></script>
     @stack('custom-js')
 </body>
 </html>
