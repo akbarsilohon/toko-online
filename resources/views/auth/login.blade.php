@@ -25,6 +25,8 @@
             </span>
         </div>
 
+        <p class="auth_p">Lupa sandi? <a href="{{ route('forgot.password') }}">Reset</a></p>
+
         <button type="submit" class="form_submit">
             Masuk
         </button>
