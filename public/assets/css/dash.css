@@ -203,10 +203,10 @@ body{
     right: 0;
 }
 .glob_submit i{
-    color: #465FFF;
+    color: #35a35f;
 }
 .global_form:focus-within{
-    border: 1px solid #465FFF;
+    border: 1px solid #35a35f;
 }
 .box_profile{
     position: relative;
@@ -326,7 +326,7 @@ body{
     color: #5c6168;
 }
 .m_tab_item.active{
-    background-color: #465FFF;
+    background-color: #35a35f;
     color: #fff;
 }
 .media_close{
@@ -345,7 +345,7 @@ body{
     color: #5c6168;
 }
 .media_close:hover{
-    background-color: #465FFF;
+    background-color: #35a35f;
 }
 .media_close:hover i{
     color: #fff;
@@ -380,10 +380,10 @@ body{
     cursor: pointer;
 }
 .media_btn.btn_select{
-    background-color: #465FFF;
+    background-color: #35a35f;
 }
 .media_btn.btn_select:disabled{
-    background-color: #7b8cf8;
+    background-color: #9ed7b4;
     cursor: none;
     pointer-events: none;
 }
@@ -418,7 +418,7 @@ body{
     cursor: pointer;
 }
 .media_item.select{
-    border: 2px solid #465FFF;
+    border: 2px solid #35a35f;
 }
 .media_item img{
     width: 100%;
@@ -456,7 +456,7 @@ body{
 .modal_button.btn-main{
     border: none;
     cursor: pointer;
-    background-color: #465FFF;
+    background-color: #35a35f;
     color: #fff;
     font-size: 12px;
     padding: 8px 20px;
@@ -577,7 +577,7 @@ body{
     transition: color 0.2s;
 }
 .social-icons a:hover {
-    color: #2563eb;
+    color: #35a35f;
 }
 .modal-overlay {
     position: fixed;
@@ -669,7 +669,7 @@ body{
     transition: border-color 0.2s, box-shadow 0.2s;
 }
 .form-input:focus {
-    border-color: #2563eb;
+    border-color: #35a35f;
     box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
 }
 .social-inputs {
@@ -700,8 +700,8 @@ body{
     background: #f9fafb;
 }
 .btn-save {
-    background: #2563eb;
-    border: 1px solid #2563eb;
+    background: #35a35f;
+    border: 1px solid #35a35f;
     color: #ffffff;
     padding: 10px 18px;
     border-radius: 8px;
@@ -711,7 +711,7 @@ body{
     transition: background 0.2s;
 }
 .btn-save:hover {
-    background: #1d4ed8;
+    background: #35a35f;
 }
 .modal-avatar-section {
     display: flex;
@@ -908,7 +908,7 @@ body{
     width: 100%;
     text-align: center;
     border: none;
-    background-color: #1d4ed8;
+    background-color: #35a35f;
     color: #fff;
     border-radius: 8px;
     cursor: pointer;
@@ -925,7 +925,7 @@ body{
     display: flex;
     align-items: center;
     gap: 10px;
-    background-color: #1d4ed8;
+    background-color: #35a35f;
     color: #fff;
     font-size: 14px;
     padding: 8px 20px;
@@ -1177,7 +1177,7 @@ table.data-table tbody tr:last-child td {
 }
 
 .action-link:hover {
-    color: #4f46e5;
+    color: #35a35f;
 }
 
 .action-link.text-danger:hover {
@@ -1205,7 +1205,7 @@ table.data-table tbody tr:last-child td {
 /* Badge Varian & Teks Pendukung */
 .badge-variant {
     background-color: #eef2ff;
-    color: #4f46e5;
+    color: #35a35f;
     padding: 5px 12px;
     border-radius: 6px;
     font-size: 12px;
@@ -1276,7 +1276,7 @@ table.data-table tbody tr td.empty-state {
     justify-content: center;
     border: none;
     cursor: pointer;
-    background-color: #2563eb;
+    background-color: #35a35f;
     color: #fff;
     border-radius: 8px;
     height: 35px;
@@ -1311,7 +1311,7 @@ table.data-table tbody tr td.empty-state {
     text-decoration: none;
 }
 .text_color_main .text-muted{
-    color: #1d4ed8;
+    color: #35a35f;
 }
 
 /* Layout Utama */
@@ -1494,7 +1494,7 @@ table.data-table tbody tr td.empty-state {
     font-size: 12px;
 }
 .btn_silohon.btn_uprove{
-    background-color: #1d4ed8;
+    background-color: #35a35f;
 }
 .btn_silohon.btn_rejeees{
     background-color: #c92c2c;
@@ -1506,7 +1506,7 @@ table.data-table tbody tr td.empty-state {
 }
 .payment_user{
     text-transform: uppercase;
-    color: #1d4ed8;
+    color: #35a35f;
     font-weight: 600;
     font-size: 14px;
 }
@@ -1545,7 +1545,7 @@ table.data-table tbody tr td.empty-state {
         transform: rotate(180deg);
     }
     .toggle_side.only_mobile i{
-        color: #465FFF;
+        color: #35a35f;
     }
     .hide_sidebar .toggle_side.only_mobile{
         transform: rotate(180deg);
